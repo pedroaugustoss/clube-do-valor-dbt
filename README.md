@@ -243,7 +243,7 @@ Isso mantém os nomes usados nos exemplos de consulta consistentes.
 - O cadastro canônico prioriza cidade preenchida e depois data/nome/UF. Em produção,
   a regra deve considerar timestamp de atualização, origem confiável e histórico.
 - A janela incremental de sete dias é uma decisão operacional configurável.
-- Não há preço de mercado dos ativos; portanto, não calculamos patrimônio a mercado.
+- Não há preço de mercado dos ativos; portanto, não calculei patrimônio a mercado.
 - O case não fornece uma tabela de ordens, liquidação, taxas ou eventos corporativos.
-- Em produção, incluiríamos monitoramento de volume, freshness, lineage, alertas,
+- Em produção, incluiria o monitoramento de volume, freshness, lineage, alertas,
   controle de acesso, CI/CD e observabilidade.
