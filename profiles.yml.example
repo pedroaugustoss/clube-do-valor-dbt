@@ -1,0 +1,12 @@
+clube_do_valor:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: dev.duckdb
+      schema: main
+      threads: 4
+      extensions: []
+      settings:
+        memory_limit: 2GB
+        threads: 4

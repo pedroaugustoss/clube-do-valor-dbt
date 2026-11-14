@@ -1,0 +1,42 @@
+{
+  "transactions": 100,
+  "clients_records": 27,
+  "distinct_client_ids": 25,
+  "invalid_transaction_rows": 2,
+  "eligible_transaction_rows": 98,
+  "duplicate_client_ids": 4,
+  "negative_client_asset_positions": 6,
+  "rows_in_suspected_duplicate_groups": 2,
+  "negative_positions": [
+    {
+      "client_id": "C1",
+      "asset_ticker": "BBDC4",
+      "signed_qty": -50
+    },
+    {
+      "client_id": "C3",
+      "asset_ticker": "WEGE3",
+      "signed_qty": -30
+    },
+    {
+      "client_id": "C5",
+      "asset_ticker": "BBDC4",
+      "signed_qty": -400
+    },
+    {
+      "client_id": "C6",
+      "asset_ticker": "ITUB4",
+      "signed_qty": -50
+    },
+    {
+      "client_id": "C7",
+      "asset_ticker": "WEGE3",
+      "signed_qty": -60
+    },
+    {
+      "client_id": "C8",
+      "asset_ticker": "VALE3",
+      "signed_qty": -30
+    }
+  ]
+}

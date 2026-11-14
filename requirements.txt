@@ -1,0 +1,2 @@
+# Ambiente compatível com dbt Core 1.x e adaptador DuckDB.
+dbt-duckdb>=1.9,<2.0

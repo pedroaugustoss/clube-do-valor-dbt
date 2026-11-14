@@ -1,0 +1,48 @@
+name: 'clube_do_valor'
+version: '1.0.0'
+config-version: 2
+profile: 'clube_do_valor'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+snapshot-paths: ["snapshots"]
+clean-targets: ["target", "dbt_packages", "logs"]
+
+models:
+  clube_do_valor:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  clube_do_valor:
+    +quote_columns: false
+    transactions:
+      +column_types:
+        transaction_id: varchar
+        client_id: varchar
+        asset_ticker: varchar
+        operation: varchar
+        quantity: decimal(18,4)
+        unit_price: decimal(18,4)
+        transaction_date: date
+    clients:
+      +column_types:
+        client_id: varchar
+        name: varchar
+        city: varchar
+        state: varchar
+        created_at: date
+
+tests:
+  clube_do_valor:
+    +store_failures: true

@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: fact_transactions
+    description: >
+      Fato de transações elegíveis. Modelo incremental com transaction_id como
+      chave única e transaction_date como controle temporal com janela móvel.
+    columns:
+      - name: transaction_id
+        description: Chave única da transação.
+        tests:
+          - not_null
+          - unique
+      - name: client_id
+        description: Chave do cliente.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_clients')
+              field: client_id
+      - name: asset_ticker
+        description: Código do ativo.
+        tests:
+          - not_null
+      - name: operation
+        description: Compra ou venda.
+        tests:
+          - accepted_values:
+              values: ['BUY', 'SELL']
+      - name: quantity
+        description: Quantidade positiva negociada.
+        tests:
+          - not_null
+      - name: unit_price
+        description: Preço unitário da operação.
+        tests:
+          - not_null
+      - name: transaction_date
+        description: Data da operação utilizada no controle incremental.
+        tests:
+          - not_null
+      - name: gross_amount
+        description: Valor bruto da operação, calculado por quantidade vezes preço.
+
+  - name: dim_clients
+    description: >
+      Dimensão de clientes com um único registro canônico por client_id.
+      Quando há duplicidade, prioriza o cadastro com cidade preenchida.
+    columns:
+      - name: client_id
+        description: Chave natural do cliente.
+        tests:
+          - not_null
+          - unique
+      - name: client_name
+        description: Nome do cliente.
+        tests:
+          - not_null
+      - name: city
+        description: Cidade cadastrada; pode ser nula.
+      - name: state
+        description: Unidade federativa.
+        tests:
+          - not_null
+      - name: created_at
+        description: Data de criação do cadastro.
+        tests:
+          - not_null
+
+  - name: mart_client_portfolio
+    description: >
+      Posição líquida histórica por cliente e ativo. O valor financeiro é o
+      fluxo líquido de compras menos vendas, não o valor de mercado atual.
+    columns:
+      - name: client_id
+        description: Identificador do cliente.
+        tests:
+          - not_null
+      - name: asset_ticker
+        description: Código do ativo.
+        tests:
+          - not_null
+      - name: net_quantity
+        description: Quantidade comprada menos quantidade vendida.
+        tests:
+          - not_null
+      - name: net_invested_amount
+        description: Fluxo financeiro líquido histórico de compras e vendas.
+        tests:
+          - not_null
+      - name: has_negative_position
+        description: Indicador de posição líquida negativa.

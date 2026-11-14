@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: int_transactions
+    description: >
+      Transações enriquecidas com o cadastro canônico de clientes, incluindo
+      indicadores de elegibilidade e suspeita de duplicidade.
+    columns:
+      - name: transaction_id
+        description: Identificador da transação de origem.
+        tests:
+          - not_null
+          - unique
+      - name: client_id
+        description: Identificador do cliente informado na transação.
+      - name: has_matching_client
+        description: Indica se o cliente foi encontrado no cadastro.
+      - name: is_eligible_for_analytics
+        description: Indica se a transação pode alimentar os modelos analíticos.
+      - name: is_suspected_duplicate
+        description: Indica coincidência de atributos de negócio com outra transação.

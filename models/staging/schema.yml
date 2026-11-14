@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: stg_transactions
+    description: >
+      Camada de staging das transações. Padroniza nomes e tipos e mantém
+      indicadores de qualidade. Nenhum registro de origem é removido aqui.
+    columns:
+      - name: transaction_id
+        description: Identificador original da transação.
+        tests:
+          - not_null
+          - unique
+      - name: client_id
+        description: Identificador do cliente informado na origem; pode ser nulo.
+      - name: asset_ticker
+        description: Código padronizado do ativo.
+      - name: operation
+        description: Tipo de operação informado, normalizado para maiúsculas.
+        tests:
+          - accepted_values:
+              values: ['BUY', 'SELL']
+      - name: quantity
+        description: Quantidade convertida para decimal.
+      - name: unit_price
+        description: Preço unitário convertido para decimal.
+      - name: transaction_date
+        description: Data da operação.
+      - name: is_valid_for_analytics
+        description: Indica se a transação atende aos critérios técnicos mínimos.
+
+  - name: stg_clients
+    description: >
+      Camada de staging dos clientes. Mantém os registros recebidos e identifica
+      duplicidades e campos cadastrais ausentes.
+    columns:
+      - name: client_id
+        description: Identificador do cliente.
+        tests:
+          - not_null
+      - name: client_name
+        description: Nome do cliente padronizado quanto a espaços e vazios.
+      - name: city
+        description: Cidade do cliente; pode estar ausente na origem.
+      - name: state
+        description: Unidade federativa normalizada.
+      - name: created_at
+        description: Data de criação do cadastro.
+      - name: client_record_rank
+        description: Ordem determinística do registro dentro de cada cliente.
+      - name: is_canonical_record
+        description: Indica o registro escolhido como canônico para consumo analítico.
+
+
+  - name: stg_transactions_valid
+    description: >
+      Visão filtrada de staging para consumo operacional/analítico que exige
+      somente transações tecnicamente válidas. Os registros excluídos desta
+      visão permanecem preservados em stg_transactions com indicadores.
+    columns:
+      - name: transaction_id
+        description: Identificador da transação válida.
+        tests:
+          - not_null
+          - unique
+      - name: client_id
+        description: Identificador de cliente preenchido.
+        tests:
+          - not_null
+      - name: operation
+        description: Operação BUY ou SELL validada.
+        tests:
+          - accepted_values:
+              values: ['BUY', 'SELL']
+      - name: quantity
+        description: Quantidade positiva.
+        tests:
+          - not_null
+      - name: unit_price
+        description: Preço unitário positivo.
+        tests:
+          - not_null
